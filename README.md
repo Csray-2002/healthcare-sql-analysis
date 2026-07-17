@@ -30,10 +30,9 @@ window functions, CTEs, and analytical reporting.
   | Test Results | Normal / Abnormal / Inconclusive |
 
 ## Tools Used
-- SQL (MySQL / PostgreSQL compatible)
+- SQL Server 18
 - Concepts covered: Filtering, Aggregation, GROUP BY/HAVING, CASE statements,
-  Date functions, Subqueries, CTEs, Window Functions (RANK, ROW_NUMBER, LAG/LEAD,
-  NTILE), Views
+  Date functions, Subqueries, CTEs, Window Functions (RANK, ROW_NUMBER, LAG/LEAD, NTILE), Views
 
 ## Analysis Structure
 The analysis is broken into 4 tiers of increasing complexity in `queries.sql`:
@@ -42,7 +41,7 @@ The analysis is broken into 4 tiers of increasing complexity in `queries.sql`:
 3. **Advanced** — window functions, CTEs, subqueries
 4. **Expert** — real-world analyst scenarios (views, tiering, performance summaries)
 
-## Key Insights (fill in after running the queries)
+## Key Insights
 - Most common medical condition: Arthiris
 - Hospital with highest revenue: Johnson PLC
 - Average length of stay: 15
