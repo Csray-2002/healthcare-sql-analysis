@@ -1,13 +1,13 @@
-# 🏥 Healthcare Data Analysis using SQL
+# Healthcare Data Analysis using SQL
 
-## 📌 Project Overview
+## Project Overview
 This project analyzes a real-world healthcare dataset containing ~55,500 patient
 records to uncover insights around patient demographics, hospital performance,
 billing trends, and treatment outcomes. The goal is to demonstrate SQL skills
 across the full spectrum used in a Data Analyst role — from basic filtering to
 window functions, CTEs, and analytical reporting.
 
-## 📂 Dataset
+## Dataset
 - **Source:** [Healthcare Dataset – Kaggle](https://www.kaggle.com/datasets/prasad22/healthcare-dataset)
 - **Size:** ~55,500 rows
 - **Columns:**
@@ -29,30 +29,33 @@ window functions, CTEs, and analytical reporting.
   | Medication | Medication prescribed |
   | Test Results | Normal / Abnormal / Inconclusive |
 
-## 🛠️ Tools Used
+## Tools Used
 - SQL (MySQL / PostgreSQL compatible)
 - Concepts covered: Filtering, Aggregation, GROUP BY/HAVING, CASE statements,
   Date functions, Subqueries, CTEs, Window Functions (RANK, ROW_NUMBER, LAG/LEAD,
   NTILE), Views
 
-## 📊 Analysis Structure
+## Analysis Structure
 The analysis is broken into 4 tiers of increasing complexity in `queries.sql`:
 1. **Basic** — data exploration and filtering
 2. **Intermediate** — aggregation, grouping, trend analysis
 3. **Advanced** — window functions, CTEs, subqueries
 4. **Expert** — real-world analyst scenarios (views, tiering, performance summaries)
 
-## 🔍 Key Insights (fill in after running the queries)
-- Most common medical condition: _TBD_
-- Hospital with highest revenue: _TBD_
-- Average length of stay: _TBD_
-- Highest-billing insurance provider: _TBD_
+## Key Insights (fill in after running the queries)
+- Most common medical condition: Arthiris
+- Hospital with highest revenue: Johnson PLC
+- Average length of stay: 15
+- Highest-billing insurance provider: Cigna
+- Gender distribution - 50-50%
+- Doctor generating the most revenue overall - Michael Smith
+- Peak Admission Month - August-2020 (1014 Admissions)
 
-## 🚀 How to Run
+## How to Run
 1. Import `healthcare_dataset.csv` into MySQL/PostgreSQL as a table named `healthcare`.
 2. Run the queries in `queries.sql` sequentially — each is commented with what it
    does and why it matters from an analyst's perspective.
 
-## 👤 Author
+## Author
 Chirag Ray — Master of Applied Computing student, University of Windsor
 Aspiring Data Analyst | SQL | Power BI | Python
