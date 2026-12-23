@@ -1,60 +1,32 @@
-# Healthcare Data Analysis using SQL
+# Healthcare Admissions Analysis (SQL Server)
 
-## Project Overview
-This project analyzes a real-world healthcare dataset containing ~55,500 patient
-records to uncover insights around patient demographics, hospital performance,
-billing trends, and treatment outcomes. The goal is to demonstrate SQL skills
-across the full spectrum used in a Data Analyst role — from basic filtering to
-window functions, CTEs, and analytical reporting.
+SQL and Python practice project on 54,860 patient admission records.
 
-## Dataset
-- **Source:** [Healthcare Dataset – Kaggle](https://www.kaggle.com/datasets/prasad22/healthcare-dataset)
-- **Size:** ~55,500 rows
-- **Columns:**
-  | Column | Description |
-  |---|---|
-  | Name | Patient name |
-  | Age | Patient age |
-  | Gender | Male / Female |
-  | Blood Type | A+, O-, etc. |
-  | Medical Condition | Diagnosis (Diabetes, Cancer, Asthma, etc.) |
-  | Date of Admission | Date patient was admitted |
-  | Doctor | Attending doctor |
-  | Hospital | Hospital name |
-  | Insurance Provider | Insurance company |
-  | Billing Amount | Total billed amount (USD) |
-  | Room Number | Room assigned |
-  | Admission Type | Emergency / Elective / Urgent |
-  | Discharge Date | Date patient was discharged |
-  | Medication | Medication prescribed |
-  | Test Results | Normal / Abnormal / Inconclusive |
+**Data note:** this [Kaggle dataset](https://www.kaggle.com/datasets/prasad22/healthcare-dataset) appears to be synthetic. The results show the analysis method, not real hospital performance.
 
-## Tools Used
-- SQL Server 18
-- Concepts covered: Filtering, Aggregation, GROUP BY/HAVING, CASE statements,
-  Date functions, Subqueries, CTEs, Window Functions (RANK, ROW_NUMBER, LAG/LEAD, NTILE), Views
+## Tools
+Python (pandas), Microsoft SQL Server (T-SQL)
 
-## Analysis Structure
-The analysis is broken into 4 tiers of increasing complexity in `queries.sql`:
-1. **Basic** — data exploration and filtering
-2. **Intermediate** — aggregation, grouping, trend analysis
-3. **Advanced** — window functions, CTEs, subqueries
-4. **Expert** — real-world analyst scenarios (views, tiering, performance summaries)
+## What I did
+- Cleaned data: columns names, text, dates, duplicates and erroneous bill amounts.
+- Annotated the data: admissions, bills and LOS analysis using aggregations, CASE, subqueries, CTE, window functions (RANK, DENSE_RANK, ROW_NUMBER, PERCENT_RANK, LAG) and a view.
+- Decomposed the flat table to create patients, admissions and bills tables using primary and foreign keys.
+- Created parameterized stored procedures for generating hospital statistics, top bills per condition and monthwise bills.
+- Created an indexing code that compares a non-sargable filter with a range filter on the date column.
 
-## Key Insights
-- Most common medical condition: Arthiris
-- Hospital with highest revenue: Johnson PLC
-- Average length of stay: 15
-- Highest-billing insurance provider: Cigna
-- Gender distribution - 50-50%
-- Doctor generating the most revenue overall - Michael Smith
-- Peak Admission Month - August-2020 (1014 Admissions)
+## Findings
+| Measure | Result |
+|---|---|
+| Average billing per admission | $25,595 |
+| Average length of stay | 15.5 days |
+| Average billing across medical conditions | $25,206 to $25,859 |
+| Average stay across medical conditions | 15.4 to 15.7 days |
 
-## How to Run
-1. Import `healthcare_dataset.csv` into MySQL/PostgreSQL as a table named `healthcare`.
-2. Run the queries in `queries.sql` sequentially — each is commented with what it
-   does and why it matters from an analyst's perspective.
+Billing and stay differ very little between conditions, so this data does not support targeting one condition for cost reduction.
 
-## Author
-Chirag Ray — Master of Applied Computing student, University of Windsor
-Aspiring Data Analyst | SQL | Power BI | Python
+## How to run
+1. Run `data_cleaning.ipynb`, or use the cleaned `healthcare_dataset.csv`.
+2. In SQL Server, create a database named `HEALTHCARE` and import the CSV as `healthcare_data`.
+3. Run `queries.sql` from top to bottom on a fresh database.
+4. Run `stored_procedures.sql` to create and test the procedures.
+5. Run `optimization.sql` and compare logical reads in the Messages tab.
